@@ -167,3 +167,5 @@ mulle-objc.css
 .roam
 .graveyard
 *.tmp.*
+*.test.*
+.idea
