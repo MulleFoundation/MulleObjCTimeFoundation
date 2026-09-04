@@ -15,10 +15,17 @@
 #endif
 
 
+// This test has a recorded xxx-stress.stdout with deterministic output
+// (the condition lock forces strict lockstep ordering). We therefore cannot
+// reduce the iteration/thread count under valgrind without breaking the
+// output comparison. The main valgrind cost here is thread creation, which we
+// keep bounded by joining the threads (see main). The loop count is CPU-bound
+// but tolerable.
 #define N_THREADS   16
 #define LOOPS       1000
 
 static int   forever;
+static int   quiet;
 
 
 @implementation NSConditionLock( Test)
@@ -34,7 +41,7 @@ static int   forever;
    for( i = 0; i < LOOPS; i++)
    {
       [self lockWhenCondition:value];
-      if( ! forever)
+      if( ! quiet)
          mulle_printf( "%d #%d: %ld\n",
                   threadno,
                   i,
@@ -59,25 +66,42 @@ int   main( int argc, const char * argv[])
       return( 1);
 #endif
 
-   forever = argc == 2;
+   forever  = argc == 2;
+   quiet    = forever;
 
    lock = [[NSConditionLock alloc] initWithCondition:0];
    do
    {
-      if( ! forever)
+      NSThread   *thread;
+
+      if( ! quiet)
          mulle_printf( "0. %ld\n", [lock condition]);
 
-      for( i = 1; i <= N_THREADS; i++)
-         [NSThread detachNewThreadSelector:@selector( runThread:)
-                                  toTarget:lock
-                                withObject:[NSNumber numberWithInt:i]];
+      // Use joinable threads (mulleStart) instead of detachNewThreadSelector:
+      // so we can mulleJoin them below. A detached thread's TLS may not be
+      // reclaimed before the process exits, which valgrind reports as a
+      // (false-positive) leak.
+      mulle_alloca_do( threads, NSThread *, N_THREADS)
+      {
+         for( i = 1; i <= N_THREADS; i++)
+         {
+            thread = [[[NSThread alloc] initWithTarget:lock
+                                              selector:@selector( runThread:)
+                                                object:[NSNumber numberWithInt:i]] autorelease];
+            threads[ i - 1] = thread;
+            [thread mulleStart];
+         }
 
-      // all threads should be running now, lets go
-      [lock lockWhenCondition:0];
-      [lock unlockWithCondition:1];
+         // all threads should be running now, lets go
+         [lock lockWhenCondition:0];
+         [lock unlockWithCondition:1];
 
-      [lock lockWhenCondition:N_THREADS*LOOPS+1];
-      [lock unlockWithCondition:0];
+         [lock lockWhenCondition:N_THREADS*LOOPS+1];
+         [lock unlockWithCondition:0];
+
+         for( i = 0; i < N_THREADS; i++)
+            [threads[ i] mulleJoin];
+      }
 
       if( forever)
          mulle_fprintf( stderr, ".");
