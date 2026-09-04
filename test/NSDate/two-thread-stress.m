@@ -59,13 +59,22 @@ static struct
 
 int   main( int argc, const char * argv[])
 {
+   NSThread   *thread;
+
    Self.sequence = &Self.storage[ 0];
    Self.lock     = [[[NSConditionLock alloc] initWithCondition:0] autorelease];
-   [NSThread detachNewThreadSelector:@selector( run:)
-                            toTarget:[Foo class]
-                          withObject:@(0)];
+
+   // Use a joinable thread instead of detachNewThreadSelector: so we can
+   // mulleJoin it below. A detached thread's TLS may not be reclaimed before
+   // the process exits, which valgrind reports as a (false-positive) leak.
+   thread = [[[NSThread alloc] initWithTarget:[Foo class]
+                                     selector:@selector( run:)
+                                       object:@(0)] autorelease];
+   [thread mulleStart];
 
    [[Foo class] run:@(1)];
+
+   [thread mulleJoin];
 
    return( 0);
 }

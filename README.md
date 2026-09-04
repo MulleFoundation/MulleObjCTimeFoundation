@@ -13,6 +13,11 @@ Contains NSDate, NSTimeInterval, NSTimer and interfaces with
 
 
 
+## Documentation & Guides
+
+* [API Summary](asset/dox/api/toc)
+
+
 
 
 ## Requirements

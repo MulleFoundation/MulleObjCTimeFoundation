@@ -8,7 +8,7 @@
 #
 cmake_minimum_required( VERSION 3.13...99.99)
 
-project( MulleObjCTimeFoundation VERSION 0.2.5 LANGUAGES C)
+project( MulleObjCTimeFoundation VERSION 0.2.6 LANGUAGES C)
 
 
 set( MULLE_PROJECT_TYPE "Library")

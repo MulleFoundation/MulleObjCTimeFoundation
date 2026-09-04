@@ -66,7 +66,7 @@ int   main( int argc, const char * argv[])
                                      selector:@selector( runThread:)
                                        object:lock] autorelease];
 
-   [thread start];
+   [thread mulleStart];
 
    mulle_fprintf( stderr, "*** RENDEZVOUS\n");
    // initial rendezvous
@@ -98,6 +98,8 @@ int   main( int argc, const char * argv[])
    [lock mulleLockWhenCondition:1
                         timeout:2.0];
    [lock unlockWithCondition:0];
+
+   [thread mulleJoin];
 
    return( 0);
 }

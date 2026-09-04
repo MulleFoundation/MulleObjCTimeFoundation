@@ -169,3 +169,6 @@ mulle-objc.css
 *.tmp.*
 *.test.*
 .idea
+.kiro/
+TODO.md
+REVIEW.md
