@@ -59,7 +59,7 @@ int   main( void)
    // Lock starts free at condition 1
    gLock = [[[NSConditionLock alloc] initWithCondition:1] autorelease];
 
-   worker = [[[LockTimeoutWorker alloc] init] autorelease];
+   worker = [LockTimeoutWorker instance];
 
    // Start worker: acquires lock, waits for condition 2, should time out
    [NSThread detachNewThreadSelector:@selector( runWorker:)

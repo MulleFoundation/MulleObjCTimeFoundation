@@ -22,7 +22,7 @@ int   main( void)
       NSObject       *obj;
 
       // -[NSObject __isNSDate] must return NO
-      obj = [[[NSObject alloc] init] autorelease];
+      obj = [NSObject instance];
       if( [obj __isNSDate])
       {
          printf( "FAIL: NSObject.__isNSDate returned YES\n");

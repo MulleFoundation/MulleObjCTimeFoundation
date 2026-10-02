@@ -55,7 +55,7 @@ int   main( void)
       printf( "isEqual: equal: YES\n");
 
       // -isEqual: non-NSDate object => NO
-      NSObject   *obj = [[[NSObject alloc] init] autorelease];
+      NSObject   *obj = [NSObject instance];
       if( [d1 isEqual:obj])
       {
          printf( "FAIL: isEqual: non-date returned YES\n");

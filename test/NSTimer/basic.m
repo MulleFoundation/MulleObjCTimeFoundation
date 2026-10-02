@@ -88,7 +88,7 @@ int   main( void)
       // nil selector (0) → returns nil
       t = [NSTimer mulleTimerWithRelativeTimeInterval:1.0
                                        repeatInterval:0.0
-                                               target:[[[NSObject alloc] init] autorelease]
+                                               target:[NSObject instance]
                                              selector:0
                                              userInfo:nil
                            fireUsesUserInfoAsArgument:NO];
@@ -123,7 +123,7 @@ int   main( void)
       printf( "nil invocation -> nil timer\n");
 
       // --- selector-based timer, no repeat, passes self as arg ---
-      target = [[[TimerTarget alloc] init] autorelease];
+      target = [TimerTarget instance];
 
       t = [NSTimer mulleTimerWithRelativeTimeInterval:1.0
                                        repeatInterval:0.0
@@ -173,7 +173,7 @@ int   main( void)
       // --- selector-based timer, passes userInfo as arg ---
       {
          id           info    = [NSDate dateWithTimeIntervalSinceReferenceDate:1.0];
-         TimerTarget  *tgt2   = [[[TimerTarget alloc] init] autorelease];
+         TimerTarget  *tgt2   = [TimerTarget instance];
          NSTimer      *t2     = [NSTimer mulleTimerWithRelativeTimeInterval:1.0
                                                              repeatInterval:0.0
                                                                      target:tgt2
@@ -191,7 +191,7 @@ int   main( void)
 
       // --- repeat timer stays valid after fire ---
       {
-         TimerTarget  *tgt3 = [[[TimerTarget alloc] init] autorelease];
+         TimerTarget  *tgt3 = [TimerTarget instance];
          NSTimer      *t3   = [NSTimer mulleTimerWithRelativeTimeInterval:1.0
                                                            repeatInterval:1.0
                                                                    target:tgt3
@@ -267,7 +267,7 @@ int   main( void)
       // --- accessors ---
       {
          id           info   = [NSDate dateWithTimeIntervalSinceReferenceDate:3.0];
-         TimerTarget  *tgt5   = [[[TimerTarget alloc] init] autorelease];
+         TimerTarget  *tgt5   = [TimerTarget instance];
          NSTimer      *t5     = [NSTimer mulleTimerWithRelativeTimeInterval:2.0
                                                              repeatInterval:3.0
                                                                      target:tgt5
@@ -330,7 +330,7 @@ int   main( void)
 
       // --- zero/negative interval clamped to _NSTIMER_MIN_TIMEINTERVAL ---
       {
-         TimerTarget  *tgt6 = [[[TimerTarget alloc] init] autorelease];
+         TimerTarget  *tgt6 = [TimerTarget instance];
          NSTimer      *t6   = [NSTimer mulleTimerWithRelativeTimeInterval:0.0
                                                            repeatInterval:0.0
                                                                    target:tgt6

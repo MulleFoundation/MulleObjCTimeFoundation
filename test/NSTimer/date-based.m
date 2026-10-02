@@ -44,7 +44,7 @@ int   main( void)
       DateTimerTarget  *target;
       NSTimer          *t;
 
-      target = [[[DateTimerTarget alloc] init] autorelease];
+      target = [DateTimerTarget instance];
 
       // --- timerWithTimeInterval:invocation:repeats: nil invocation -> nil ---
       t = [NSTimer timerWithTimeInterval:1.0

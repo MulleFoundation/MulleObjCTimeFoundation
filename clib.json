@@ -1,6 +1,6 @@
 {
    "name" : "MulleObjCTimeFoundation",
-   "version" : "0.2.6",
+   "version" : "0.3.0",
    "description" : "💰 MulleObjCTimeFoundation provides time classes",
    "keywords" : [],
    "license" : "UNLICENSED",
@@ -46,6 +46,6 @@
    ],
    "dependencies" : {
       "mulle-objc/MulleObjC": "*",
-      "mulle-objc/mulle-objc-list": "*"
+      "mulle-objc/mulle-objc-tools": "*"
    }
 }

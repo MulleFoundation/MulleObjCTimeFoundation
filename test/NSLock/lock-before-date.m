@@ -15,7 +15,7 @@ int   main( void)
       NSLock   *lock;
       NSDate   *soon;
 
-      lock = [[[NSLock alloc] init] autorelease];
+      lock = [NSLock instance];
       soon = [NSDate dateWithTimeIntervalSinceReferenceDate:[NSDate timeIntervalSinceReferenceDate] + 0.5];
 
       // free lock should be acquired before a date half a second away
