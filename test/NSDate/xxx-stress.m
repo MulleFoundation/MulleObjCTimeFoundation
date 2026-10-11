@@ -15,17 +15,16 @@
 #endif
 
 
-// This test has a recorded xxx-stress.stdout with deterministic output
-// (the condition lock forces strict lockstep ordering). We therefore cannot
-// reduce the iteration/thread count under valgrind without breaking the
-// output comparison. The main valgrind cost here is thread creation, which we
-// keep bounded by joining the threads (see main). The loop count is CPU-bound
-// but tolerable.
+// The condition lock forces strict lockstep ordering, so each thread can
+// check that the condition it observed after acquiring the lock is the one
+// it waited for. No output is produced, the value of the check is the test.
+// The main valgrind cost here is thread creation, which we keep bounded by
+// joining the threads (see main). The loop count is CPU-bound but tolerable.
 #define N_THREADS   16
 #define LOOPS       1000
 
 static int   forever;
-static int   quiet;
+static int   n_failed;
 
 
 @implementation NSConditionLock( Test)
@@ -41,16 +40,21 @@ static int   quiet;
    for( i = 0; i < LOOPS; i++)
    {
       [self lockWhenCondition:value];
-      if( ! quiet)
-         mulle_printf( "%d #%d: %ld\n",
-                  threadno,
-                  i,
-                  (long) [self condition]);
+      // the condition lock guarantees strict lockstep ordering, so
+      // after acquiring, the condition must be the one we waited for
+      if( [self condition] != value)
+      {
+         n_failed++;
+         mulle_fprintf( stderr, "%d #%d: condition %ld != %ld\n",
+                        threadno,
+                        i,
+                        (long) [self condition],
+                        (long) value);
+      }
       [self unlockWithCondition:value + 1];
       value += N_THREADS;
    }
 }
-
 
 @end
 
@@ -67,15 +71,11 @@ int   main( int argc, const char * argv[])
 #endif
 
    forever  = argc == 2;
-   quiet    = forever;
 
    lock = [[NSConditionLock alloc] initWithCondition:0];
    do
    {
       NSThread   *thread;
-
-      if( ! quiet)
-         mulle_printf( "0. %ld\n", [lock condition]);
 
       // Use joinable threads (mulleStart) instead of detachNewThreadSelector:
       // so we can mulleJoin them below. A detached thread's TLS may not be
@@ -110,5 +110,5 @@ int   main( int argc, const char * argv[])
 
    [lock release];
 
-   return( 0);
+   return( n_failed ? 1 : 0);
 }
