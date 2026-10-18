@@ -3,12 +3,13 @@
    {
       description="💰 MulleObjCTimeFoundation provides time classes";
       domain="github";
+      language="c";
+      dialect="objc";
       name="MulleObjCTimeFoundation";
       user="MulleFoundation";
       repo="MulleObjCTimeFoundation";
       homepage="https://github.com/MulleFoundation/MulleObjCTimeFoundation";
       license="UNLICENSED";
-      version = "0.3.0";
    };
    dependencies =
    (
@@ -23,9 +24,9 @@
       {
          description="📒 Lists mulle-objc runtime information contained in executables.";
          domain="github";
-         name="mulle-objc-list";
-         repo="mulle-objc-list";
-         url="https://github.com/mulle-objc/mulle-objc-list";
+         name="mulle-objc-tools";
+         repo="mulle-objc-tools";
+         url="https://github.com/mulle-objc/mulle-objc-tools";
          user="mulle-objc";
       }
    );
