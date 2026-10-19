@@ -2,6 +2,11 @@
 
 
 
+
+
+
+
+
 * Add class-level `timeIntervalSince1970`, exposing the current time in seconds since 1.1.1970 without creating an ephemeral `NSDate`.
 * Document `+[NSDate date]` as returning `instancetype`.
 
