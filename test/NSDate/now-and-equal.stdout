@@ -1,0 +1,4 @@
++dateWithTimeIntervalSinceNow:: present
++dateWithTimeIntervalSinceNow:1.5: OK
++dateWithTimeIntervalSinceNow:-10: OK
+-isEqualToDate:: OK
