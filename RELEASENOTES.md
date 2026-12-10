@@ -1,3 +1,23 @@
+## 0.4.0
+
+feature: add NSDate dateWithTimeIntervalSinceNow: and expose isEqualToDate:
+
+* new +[NSDate dateWithTimeIntervalSinceNow:] builds a date offset by a number of seconds from the current time; negative values produce a date in the past
+* -[NSDate isEqualToDate:] is now declared in the public header, so it can be called without a forward declaration
+* "now plus N seconds" no longer requires manually combining timeIntervalSinceReferenceDate with the reference-date initializer
+
+
+
+* Point the README's mulle-sde links at https://mulle-sde.github.io/ instead of the GitHub repo
+* Pin the MulleObjC and mulle-objc-tools sourcetree dependencies to the latest-0.30 and latest-0.25 tags
+
+feature: add NSDate dateWithTimeIntervalSinceNow: factory method
+
+* new +[NSDate dateWithTimeIntervalSinceNow:] returns a date relative to now
+* -[NSDate isEqualToDate:] is now declared in the public header (it was implemented but previously undeclared)
+* added now-and-equal regression test exercising both without local forward declarations
+
+
 ## 0.3.0
 
 
