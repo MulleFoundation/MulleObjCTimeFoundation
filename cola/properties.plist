@@ -10,7 +10,6 @@
       repo="MulleObjCTimeFoundation";
       homepage="https://github.com/MulleFoundation/MulleObjCTimeFoundation";
       license="UNLICENSED";
-      version="0.4.0";
    };
    dependencies =
    (

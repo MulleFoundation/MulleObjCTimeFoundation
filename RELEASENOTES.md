@@ -1,5 +1,7 @@
 ## 0.4.0
 
+
+
 feature: add NSDate dateWithTimeIntervalSinceNow: and expose isEqualToDate:
 
 * new +[NSDate dateWithTimeIntervalSinceNow:] builds a date offset by a number of seconds from the current time; negative values produce a date in the past
